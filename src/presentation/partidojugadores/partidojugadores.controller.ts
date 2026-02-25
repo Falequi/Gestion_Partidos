@@ -12,6 +12,8 @@ import {
 import { CreatePartidoJugadoresDto } from '../../domain/dto/partido_jugadores/create-partidojugadores-dto';
 import { UpdatePartidoJugadoresDto } from '../../domain/dto/partido_jugadores/update-partidojugadores-dto';
 import { GetPartidosJugadoresIdjugadorIdpartido } from '../../domain/uses-cases/partidosjugadores/get-partidojugadores-idjugador-idpartido';
+import { ConfirmConvocatoria } from '../../domain/uses-cases/partidosjugadores/confirm-convocatoria';
+import { MarkPago } from '../../domain/uses-cases/partidosjugadores/mark-pago';
 
 
 export class PartidoJugadoresController {
@@ -212,6 +214,27 @@ export class PartidoJugadoresController {
             .execute()
             .then(partidosMarcador => res.json(partidosMarcador))
             .catch(error => res.status(400).json({ error }))
+    }
+
+    public confirmConvocatoria = (req: Request, res: Response) => {
+        const id_partido = +req.params.id_partido;
+        const { id_jugador, fecha_confirmacion } = req.body;
+
+        new ConfirmConvocatoria(this.partidoJugadoresRepository)
+            .execute(id_partido, id_jugador, fecha_confirmacion)
+            .then((result: any) => res.json(result))
+            .catch((error: any) => res.status(400).json({ error }));
+    }
+
+    public markPago = (req: Request, res: Response) => {
+        const id_partido = +req.params.id_partido;
+        const id_jugador = +req.params.id_jugador;
+        const { monto, fecha_pago } = req.body;
+
+        new MarkPago(this.partidoJugadoresRepository)
+            .execute(id_partido, id_jugador, monto, fecha_pago)
+            .then((result: any) => res.json(result))
+            .catch((error: any) => res.status(400).json({ error }));
     }
 
 }

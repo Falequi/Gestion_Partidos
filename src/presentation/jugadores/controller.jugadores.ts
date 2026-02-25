@@ -1,7 +1,6 @@
 import { Request, Response } from 'express';
-import {
-  CreateJugador, DeleteJugador, GetJugador, GetJugadorCedula, GetJugadorId,
-  GetJugadorIdTelegram, GetJugadores, JugadorRepository, UpdateJugador
+import { CreateJugador, DeleteJugador, GetJugador, GetJugadorCedula, GetJugadorId,
+         GetJugadorIdTelegram, GetJugadores, JugadorRepository, UpdateJugador
 } from '../../domain';
 import { CreateJugadorDto, UpdateJugadorDto } from '../../domain/dto';
 

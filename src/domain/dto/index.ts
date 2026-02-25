@@ -11,3 +11,10 @@ export * from './partido/update-partido-dto';
 
 export * from './partido_jugadores/create-partidojugadores-dto';
 export * from './partido_jugadores/update-partidojugadores-dto';
+
+export * from './tipopartido/create-tipopartido-dto';
+export * from './tipopartido/update-tipopartido-dto';
+
+export * from './usuario/register-user-dto';
+export * from './usuario/login-user-dto';
+export * from './usuario/update-usuario-dto';

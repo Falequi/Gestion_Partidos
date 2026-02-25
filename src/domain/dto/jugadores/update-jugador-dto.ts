@@ -11,14 +11,16 @@ export class UpdateJugadorDto {
         public readonly cedula: string,
         public readonly RH: string,
         public readonly telefono: string,
-        public readonly email: string,
         public readonly talla_camiseta: string,
         public readonly fecha_nacimiento: string,
         public readonly estado: boolean,
         public readonly tipo: string,
-        public readonly id_telegram?: string,
-        public readonly edad?: number,
-        public readonly socio?: boolean,
+        public readonly id_usuario?: number | null,
+        public readonly id_telegram?: string | null,
+        public readonly edad?: number | null,
+        public readonly socio?: boolean | null,
+        public readonly foto_url?: string | null,
+        public readonly fecha_registro?: string | null,
     ) { }
 
     get values() {
@@ -31,23 +33,25 @@ export class UpdateJugadorDto {
         if (this.cedula != undefined) returnObj.cedula = this.cedula;
         if (this.RH != undefined) returnObj.RH = this.RH;
         if (this.telefono != undefined) returnObj.telefono = this.telefono;
-        if (this.email != undefined) returnObj.email = this.email;
         if (this.talla_camiseta != undefined) returnObj.talla_camiseta = this.talla_camiseta;
         if (this.fecha_nacimiento != undefined) returnObj.fecha_nacimiento = this.fecha_nacimiento;
         if (this.estado != undefined) returnObj.estado = this.estado;
         if (this.tipo != undefined) returnObj.tipo = this.tipo;
+        if (this.id_usuario != undefined) returnObj.id_usuario = this.id_usuario;
         if (this.id_telegram != undefined) returnObj.id_telegram = this.id_telegram;
         if (this.socio != undefined) returnObj.socio = this.socio;
+        if (this.foto_url != undefined) returnObj.foto_url = this.foto_url;
+        if (this.fecha_registro != undefined) returnObj.fecha_registro = this.fecha_registro;
 
         return returnObj;
     }
 
     static create(props: { [key: string]: any }): [string?, UpdateJugadorDto?] {
 
-        const { id,nombres, apellidos, nombre_corto, cedula,
-            RH, telefono, email, talla_camiseta, fecha_nacimiento,estado,tipo,id_telegram,socio } = props;
+        const { id, nombres, apellidos, nombre_corto, cedula,
+            RH, telefono, talla_camiseta, fecha_nacimiento, estado, tipo, id_usuario, id_telegram, socio, foto_url, fecha_registro } = props;
         
-            let newfechanacimiento = new Date();
+        let newfechanacimiento = new Date();
 
         if( !id || isNaN (Number(id))) return ['id must be a valid number'];
 
@@ -65,9 +69,9 @@ export class UpdateJugadorDto {
         const { edad } = props;
 
         return [undefined,
-            new UpdateJugadorDto(id,nombres, apellidos, nombre_corto, cedula, RH,
-                telefono, email, talla_camiseta, fecha_nacimiento,estado,tipo,id_telegram,
-                edad,socio)];
+            new UpdateJugadorDto(id, nombres, apellidos, nombre_corto, cedula, RH,
+                telefono, talla_camiseta, fecha_nacimiento, estado, tipo, id_usuario ?? null,
+                id_telegram, edad, socio, foto_url, fecha_registro)];
     }
 
 }

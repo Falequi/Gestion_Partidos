@@ -14,23 +14,38 @@ datasource db {
   url      = env("POSTGRES_URL")
 }
 
+model Usuario {
+  id               Int       @id @default(autoincrement())
+  email            String    @unique @db.VarChar
+  password         String    @db.VarChar
+  roles            String[]  @default(["jugador"]) // ["admin", "jugador", "dt", "arbitro"]
+  fecha_creacion   DateTime  @default(now())
+  activo           Boolean   @default(true)
+  
+  jugadores        Jugador[]
+}
+
 model Jugador {
   id               Int                  @id @default(autoincrement())
+  id_usuario       Int?
   nombres          String               @db.VarChar
   apellidos        String               @db.VarChar
   nombre_corto     String               @db.VarChar
   cedula           String               @unique @db.VarChar
   RH               String               @db.VarChar
   telefono         String               @db.VarChar
-  email            String               @db.VarChar
   talla_camiseta   String
   fecha_nacimiento String
   estado           Boolean              @default(true)
-  tipo             String //integrante - invitado - jugadorMartes
+  tipo             String
   id_telegram      String?
   edad             Int?
   socio            Boolean?             @default(false)
-  posiciones       Jugador_Posiciones[] // Campo de relación inversa
+  foto_url         String?
+  fecha_registro   String?
+  
+  usuario          Usuario? @relation(fields: [id_usuario], references: [id])
+  posiciones       Jugador_Posiciones[]
   partidos         Partido_Jugadores[]
 }
 
@@ -64,6 +79,13 @@ model Partido {
   lugar        String
   hora         String
   valor        Int?
+  // Campos para gestionar convocatoria y límites
+  convocatoria_abierta Boolean? @default(false)
+  limite_pago          String?
+  max_jugadores        Int?     @default(28)
+  min_jugadores        Int?     @default(22)
+  estado_convocatoria  String?
+
   jugadores    Partido_Jugadores[]
   tipo_partido Tipo_Partido?       @relation(fields: [id_tipo], references: [id])
 }
@@ -82,6 +104,16 @@ model Partido_Jugadores {
   goles_arquero    Int?
   dt_ganador       Int?
   estado_pago      Boolean?           @default(false)
+  // Campos para convocatoria/pago/orden y llegada
+  convocado         Boolean? @default(false)
+  fecha_confirmacion String?
+  fecha_pago        String?
+  monto_pagado      Int?
+  orden_pago        Int?
+  llego             String?
+  multa_aplicada    Int?     @default(0)
+  rol_partido       String?
+
   jugador          Jugador            @relation(fields: [id_jugador], references: [id])
   partido          Partido            @relation(fields: [id_partido], references: [id])
   Encuesta_Partido Encuesta_Partido[]

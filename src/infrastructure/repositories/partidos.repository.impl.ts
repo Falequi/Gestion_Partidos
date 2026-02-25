@@ -24,6 +24,14 @@ export class PartidoRepositoryImpl implements PartidoRepositoryImpl {
     deleteById(id: number): Promise<PartidoEntity> {
         return this.datasource.deleteById( id );
     }
+
+    openConvocatoria(id_partido: number, limite_pago?: string): Promise<{ mensaje: string }> {
+        return this.datasource.openConvocatoria(id_partido, limite_pago);
+    }
+
+    closeConvocatoria(id_partido: number, estado_convocatoria?: string): Promise<{ mensaje: string }> {
+        return this.datasource.closeConvocatoria(id_partido, estado_convocatoria);
+    }
     
 }
 

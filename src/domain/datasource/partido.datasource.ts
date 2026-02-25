@@ -15,4 +15,8 @@ export abstract class PartidoDatasource {
   abstract updateById(updatePartidoDto: UpdatePartidoDto): Promise<PartidoEntity>;
   abstract deleteById(id: number): Promise<PartidoEntity>;
 
+  // Convocatoria
+  abstract openConvocatoria(id_partido: number, limite_pago?: string): Promise<{ mensaje: string }>;
+  abstract closeConvocatoria(id_partido: number, estado_convocatoria?: string): Promise<{ mensaje: string }>;
+
 }

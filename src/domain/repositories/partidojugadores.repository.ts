@@ -33,4 +33,8 @@ export abstract class PartidoJugadoresRepository {
   abstract tarjetasAmarillas(): Promise<{ nombre_corto: string, tarjetas_amarillas: number }[]>;
   abstract tarjetasRojas(): Promise<{ nombre_corto: string, tarjetas_rojas: number }[]>;
   abstract partidoMarcadores(): Promise<{ [key: string]: any }[]>;
+
+  // Convocatoria / Pagos (confirmación y pago)
+  abstract confirmConvocatoria(id_partido: number, id_jugador: number, fecha_confirmacion?: string): Promise<{ mensaje: string }>;
+  abstract markPago(id_partido: number, id_jugador: number, monto: number, fecha_pago?: string): Promise<{ mensaje: string }>;
 }

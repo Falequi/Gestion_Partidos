@@ -1,7 +1,5 @@
-import { JugadorDatasource, JugadorEntity, JugadorRepository, PosicionDatasource, PosicionEntity, PosicionRepository } from "../../domain";
-import { CreateJugadorDto, CreatePosicionDto, UpdateJugadorDto, UpdatePosicionDto } from "../../domain/dto";
-
-
+import { PosicionDatasource, PosicionEntity, PosicionRepository } from "../../domain";
+import { CreatePosicionDto, UpdatePosicionDto } from "../../domain/dto";
 
 export class PosicionRepositoryImpl implements PosicionRepository {
 

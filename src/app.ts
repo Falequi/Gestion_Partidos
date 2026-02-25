@@ -1,4 +1,4 @@
-import { envs } from "./config/envs";
+import { envs } from "./config";
 import { AppRoutes, Server } from "./presentation";
 
 ( async () => {

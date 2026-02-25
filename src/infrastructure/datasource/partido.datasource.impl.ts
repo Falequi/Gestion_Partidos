@@ -57,8 +57,28 @@ export class PartidoDatasourceImpl implements PartidoDatasource {
     return PartidoEntity.fromObject(deletedPartido);
   }
 
+  async openConvocatoria(id_partido: number, limite_pago?: string): Promise<{ mensaje: string }> {
+    
+    await this.findById(id_partido);
 
+    await prisma.partido.update({
+      where: { id: id_partido },
+      data: { convocatoria_abierta: true, limite_pago, estado_convocatoria: 'open' }
+    });
 
+    return { mensaje: 'Convocatoria abierta' };
+  }
+
+  async closeConvocatoria(id_partido: number, estado_convocatoria: string = 'closed'): Promise<{ mensaje: string }> {
+    await this.findById(id_partido);
+
+    await prisma.partido.update({
+      where: { id: id_partido },
+      data: { convocatoria_abierta: false, estado_convocatoria }
+    });
+
+    return { mensaje: 'Convocatoria cerrada' };
+  }
 
 }
 

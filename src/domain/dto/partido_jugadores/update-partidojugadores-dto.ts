@@ -20,6 +20,14 @@ export class UpdatePartidoJugadoresDto {
         public readonly goles_arquero?: number,
         public readonly dt_ganador?: number,
         public estado_pago?: boolean,
+        public convocado?: boolean,
+        public fecha_confirmacion?: string,
+        public fecha_pago?: string,
+        public monto_pagado?: number,
+        public orden_pago?: number,
+        public llego?: string,
+        public multa_aplicada?: number,
+        public rol_partido?: string,
 
     ) { }
 
@@ -39,6 +47,14 @@ export class UpdatePartidoJugadoresDto {
         if (this.goles_arquero != undefined) returnObj.goles_arquero = this.goles_arquero
         if (this.dt_ganador != undefined) returnObj.dt_ganador = this.dt_ganador
         if (this.estado_pago != undefined) returnObj.estado_pago = this.estado_pago
+        if (this.convocado != undefined) returnObj.convocado = this.convocado
+        if (this.fecha_confirmacion != undefined) returnObj.fecha_confirmacion = this.fecha_confirmacion
+        if (this.fecha_pago != undefined) returnObj.fecha_pago = this.fecha_pago
+        if (this.monto_pagado != undefined) returnObj.monto_pagado = this.monto_pagado
+        if (this.orden_pago != undefined) returnObj.orden_pago = this.orden_pago
+        if (this.llego != undefined) returnObj.llego = this.llego
+        if (this.multa_aplicada != undefined) returnObj.multa_aplicada = this.multa_aplicada
+        if (this.rol_partido != undefined) returnObj.rol_partido = this.rol_partido
 
         return returnObj;
     }
@@ -48,14 +64,14 @@ export class UpdatePartidoJugadoresDto {
         const { id, id_jugador, id_partido, equipo,
             tarjeta_amarilla, tarjeta_roja, goles,
             autogoles, comentarios, calificacion,
-            goles_arquero, dt_ganador, estado_pago
+            goles_arquero, dt_ganador, estado_pago, convocado, fecha_confirmacion, fecha_pago, monto_pagado, orden_pago, llego, multa_aplicada, rol_partido
         } = props;
 
         return [undefined,
             new UpdatePartidoJugadoresDto(id, id_jugador, id_partido, equipo,
                 tarjeta_amarilla, tarjeta_roja, goles,
                 autogoles, comentarios, calificacion,
-                goles_arquero, dt_ganador, estado_pago)];
+                goles_arquero, dt_ganador, estado_pago, convocado, fecha_confirmacion, fecha_pago, monto_pagado, orden_pago, llego, multa_aplicada, rol_partido)];
     }
 
 }

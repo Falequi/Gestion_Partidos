@@ -75,4 +75,13 @@ export class PartidoJugadoresRepositoryImp implements PartidoJugadoresRepository
     partidoMarcadores(): Promise<{ [key: string]: any; }[]> {
      return this.datasource.partidoMarcadores();
     }
+
+    // Convocatoria / Pagos
+    confirmConvocatoria(id_partido: number, id_jugador: number, fecha_confirmacion?: string): Promise<{ mensaje: string }> {
+        return this.datasource.confirmConvocatoria(id_partido, id_jugador, fecha_confirmacion);
+    }
+
+    markPago(id_partido: number, id_jugador: number, monto: number, fecha_pago?: string): Promise<{ mensaje: string }> {
+        return this.datasource.markPago(id_partido, id_jugador, monto, fecha_pago);
+    }
 }

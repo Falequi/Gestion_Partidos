@@ -56,6 +56,17 @@ export class PartidoJugadoresDatasourceImpl implements PartidoJugadoresDatasourc
             estado_pago: jugador.estado_pago,
         }));
 
+        if (!jugadores || jugadores.length === 0) {
+            return {
+                lugar: null,
+                fecha: null,
+                tipo_partido: null,
+                descripcion: null,
+                Numero_Jugadores: 0,
+                jugadores: []
+            };
+        }
+
         const infoPartido = {
             "lugar": jugadores[0].partido.lugar,
             "fecha": jugadores[0].partido.fecha,
@@ -63,7 +74,7 @@ export class PartidoJugadoresDatasourceImpl implements PartidoJugadoresDatasourc
             "descripcion": jugadores[0].partido.tipo_partido?.descripcion,
             "Numero_Jugadores": jugadores.length,
             "jugadores": listaJugadores
-        }
+        };
 
         return infoPartido;
     }
@@ -738,5 +749,32 @@ export class PartidoJugadoresDatasourceImpl implements PartidoJugadoresDatasourc
         } finally {
             await prisma.$disconnect();
         }
+    }
+
+    // Convocatoria / pagos
+    async confirmConvocatoria(id_partido: number, id_jugador: number, fecha_confirmacion?: string): Promise<{ mensaje: string }> {
+        // create or update participation
+        const existing = await prisma.partido_Jugadores.findFirst({ where: { id_partido, id_jugador } });
+
+        if (existing) {
+            await prisma.partido_Jugadores.update({ where: { id: existing.id }, data: { convocado: true, fecha_confirmacion } });
+            return { mensaje: 'Confirmación actualizada' };
+        }
+
+        const created = await prisma.partido_Jugadores.create({ data: { id_partido, id_jugador, convocado: true, fecha_confirmacion } });
+        return { mensaje: 'Confirmación creada' };
+    }
+
+    async markPago(id_partido: number, id_jugador: number, monto: number, fecha_pago?: string): Promise<{ mensaje: string }> {
+        const pj = await prisma.partido_Jugadores.findFirst({ where: { id_partido, id_jugador } });
+        if (!pj) throw `Registro del jugador ${id_jugador} en partido ${id_partido} no existe`;
+
+        // calcular orden_pago como max existente + 1
+        const ultimo = await prisma.partido_Jugadores.findMany({ where: { id_partido, orden_pago: { not: null } }, orderBy: { orden_pago: 'desc' }, take: 1 });
+        const nuevoOrden = (ultimo[0]?.orden_pago || 0) + 1;
+
+        await prisma.partido_Jugadores.update({ where: { id: pj.id }, data: { estado_pago: true, fecha_pago, monto_pagado: monto, orden_pago: nuevoOrden } });
+
+        return { mensaje: 'Pago registrado' };
     }
 }

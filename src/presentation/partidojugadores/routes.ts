@@ -39,6 +39,10 @@ export class PartidoJugadoresRoutes{
         router.post('/tarjetas_amarillas',partidoJugadoresController.getTarjetasAmarillas);
         router.post('/tarjetas_rojas',partidoJugadoresController.getTarjetasRojas);
         
+        // Convocatoria / Participación endpoints
+        router.post('/:id_partido/convocatoria/confirm', partidoJugadoresController.confirmConvocatoria);
+        router.patch('/:id_partido/jugadores/:id_jugador/pago', partidoJugadoresController.markPago);
+        
         return router;
     }
 }

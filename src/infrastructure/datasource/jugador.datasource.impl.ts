@@ -80,7 +80,7 @@ export class JugadorDatasourceImpl implements JugadorDatasource {
 
     const updatedJugador = await prisma.jugador.update({
       where: { id: updateJugadorDto.id },
-      data: updateJugadorDto
+      data: updateJugadorDto.values
     });
 
     return JugadorEntity!.fromObject(updatedJugador);
